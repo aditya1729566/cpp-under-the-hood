@@ -48,8 +48,28 @@ struct Vector {
         void PopBack(){if ( size == 0) return ; size -- ;}
 
         double& operator[](int index) {return data[index];}
+        Vector(const Vector& other): size(other.size) , capacity(other.capacity) {
+            data = new double[capacity];
+            for ( int i = 0 ; i < size ; i++){
+                data[i] = other.data[i];
+            }
+        }
+        Vector& operator=(const Vector& other) {
 
+            if ( &other == this){
+                return *this;
+            }
 
+            double* data4 = new double[other.capacity];
+            for ( int i = 0 ; i< other.size ; i++){
+                data4[i] = other.data[i];
+            }
+            delete[] data;
+            data = data4;
+            size = other.size;
+            capacity = other.capacity;
+            return *this;
+        }
 
 
 
